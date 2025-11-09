@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programar mensaje WhatsApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css ">
+  </head>
+  <body>
+    <div class="container">
+      <h1>📱 Programar Mensajes de WhatsApp</h1>
+
+      <div class="grid">
+        <!-- Formulario -->
+        <div class="form-container">
+          <h2>Nuevo Mensaje</h2>
+          <div id="alert" class="alert"></div>
+          
+          <form id="msgForm">
+            <label>Nombre del egresado</label>
+            <input type="text" id="name" placeholder="Nombre del egresado" required />
+
+            <label>Número (con país):</label>
+            <input 
+              type="text" 
+              id="phone" 
+              placeholder="Ej: 5215512345678" 
+              pattern="[0-9]+"
+              title="Solo números, incluye código de país"
+              required 
+            />
+
+            <label>Mensaje:</label>
+            <textarea id="msg" placeholder="Tu mensaje aquí" required></textarea>
+
+            <label>Enviar el:</label>
+            <input type="datetime-local" id="sendAt" required />
+
+            <button type="submit" id="submitBtn">Guardar mensaje</button>
+          </form>
+        </div>
+
+        <!-- Lista de mensajes -->
+        <div class="messages-container">
+          <h2>Mensajes Programados</h2>
+
+          <div style="margin-bottom: 20px;">
+            <input type="text" id="search-input" placeholder="Buscar por nombre... " onkeyup="filterMessages()">
+          </div>
+          <div id="messagesList">
+            <div class="loading">Cargando mensajes...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script src="script.js"> </script>
+</html>
